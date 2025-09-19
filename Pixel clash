@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Pixel Clash: Poder do Quadrado</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="menu" class="menu">
+    <h1>🎮 Pixel Clash</h1>
+    <button onclick="startGame()">Jogar</button>
+    <button onclick="showDifficulty()">Dificuldade</button>
+    <button onclick="showAdmin()" id="adminBtn">Menu de Admin</button>
+  </div>
+
+  <div id="pauseMenu" class="hidden menu">
+    <h2>⏸️ Pausado</h2>
+    <button onclick="resumeGame()">Continuar</button>
+    <button onclick="restartGame()">Reiniciar</button>
+    <button onclick="returnToMenu()">Menu Inicial</button>
+  </div>
+
+  <div id="adminMenu" class="hidden menu">
+    <h2>🛠️ Admin</h2>
+    <label>Nível: <input type="number" id="adminLevel" /></label>
+    <label>Vida: <input type="number" id="adminHP" /></label>
+    <label>Inimigos se movem: <input type="checkbox" id="enemyMoveToggle" /></label>
+    <label>Imortalidade: <input type="checkbox" id="immortalToggle" /></label>
+    <button onclick="applyAdmin()">Aplicar</button>
+    <button onclick="closeAdmin()">Fechar</button>
+  </div>
+
+  <div id="hud" class="hidden">
+    Level: <span id="level">1</span> |
+    XP: <span id="xp">0</span> |
+    Vida: <span id="vida">200</span>
+    <button onclick="pauseGame()" id="pauseBtn">⏸️</button>
+  </div>
+
+  <canvas id="gameCanvas" width="400" height="600" class="hidden"></canvas>
+
+  <div id="respawnEffect" class="hidden"></div>
+
+  <div id="controls" class="hidden">
+    <button class="btn" id="left">←</button>
+    <button class="btn" id="right">→</button>
+    <button class="btn" id="forward">↑</button>
+    <button class="btn" id="backward">↓</button>
+    <button class="btn" id="attack">👊</button>
+    <button class="btn" id="power">✨</button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
